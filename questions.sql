@@ -1,0 +1,12 @@
+SELECT count(*) AS delivered FROM clean;
+SELECT city,round(sum(gmv-refund),2) AS net_GMV FROM post GROUP BY city ORDER BY net_GMV DESC;
+SELECT 100*avg(band='Night') AS night_pct FROM post;
+SELECT band,avg(gmv) AS AOV FROM post GROUP BY band;
+SELECT band,100*avg(ontime) AS ontime_pct FROM post GROUP BY band;
+SELECT band,(sum(variable)-CASE WHEN band='Night' THEN (SELECT sum(cost) FROM fixed) ELSE 0 END)/count(*) AS CM_per_order FROM post GROUP BY band;
+SELECT p.city,(sum(variable)-f.total)/count(*) AS CM_per_night_order FROM post p JOIN (SELECT city,sum(cost) AS total FROM fixed GROUP BY city) f USING(city) WHERE band='Night' GROUP BY p.city,f.total ORDER BY CM_per_night_order LIMIT 1;
+SELECT 100*avg(k>=2) AS repeat_pct FROM (SELECT customer_id,count(*) k FROM post WHERE band='Night' GROUP BY customer_id);
+SELECT band,100*sum(refund)/sum(gmv) AS refund_pct FROM post GROUP BY band;
+SELECT count(*)-count(DISTINCT order_id) AS duplicates FROM raw;
+SELECT count(*) AS utc_rows FROM raw WHERE created_at LIKE '%Z';
+WITH rates AS (SELECT experiment_group,1.0*count(p.order_id)/count(DISTINCT u.customer_id) AS rate FROM users u LEFT JOIN post p ON u.customer_id=p.customer_id AND p.band='Night' GROUP BY experiment_group), pair AS (SELECT max(CASE WHEN experiment_group='free_delivery' THEN rate END) AS free,max(CASE WHEN experiment_group='control' THEN rate END) AS control FROM rates) SELECT *,100*(free/control-1) AS lift_pct FROM pair;

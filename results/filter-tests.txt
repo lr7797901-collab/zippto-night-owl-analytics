@@ -1,0 +1,2 @@
+PASS 675 populated selections × 8 metrics, 135 empty selections
+PASS scenario baseline arithmetic, 12 query entries, four-week forecast

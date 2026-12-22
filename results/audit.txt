@@ -1,0 +1,122 @@
+raw,utc,city fixes,duplicates 340249 102224 102359 3702
+status
+DELIVERED    3477
+REFUNDED      123
+CANCELLED     102
+Name: count, dtype: int64
+is_test     False  True 
+status                  
+CANCELLED    8661     30
+DELIVERED  316981    870
+REFUNDED    10005      0
+unmatched refunds 0
+2026-08-03 06:00:31 2026-11-22 23:59:33 42000 assigned_at
+2026-09-28    42000
+Name: count, dtype: int64 0
+arm            delivery_fee
+control        25.0            13589
+free_delivery  0.0             15754
+dtype: int64
+896 0 29343
+1  delivered
+    316981
+2      city     net_GMV
+Bengaluru 32123771.74
+   Mumbai 29164027.49
+ Gurugram 17017372.66
+Hyderabad 16815852.52
+3  night_pct
+ 16.890391
+4  band        AOV
+  Day 575.300771
+Night 475.075972
+5  band  ontime_pct
+  Day   66.584016
+Night   80.312170
+6  band  CM_per_order
+  Day     97.174278
+Night    -21.521775
+7      city  CM_per_night_order
+Hyderabad          -52.143089
+8  repeat_pct
+  85.715879
+9  band  refund_pct
+  Day    1.810398
+Night    2.718752
+10  duplicates
+       3702
+11  utc_rows
+   102224
+12     free  control  lift_pct
+0.746706 0.650129 14.854998
+              gmv   discount  delivery_fee     revenue      rider   variable      fixed         cm
+band                                                                                              
+Day    575.300771  11.726497     15.000000  138.986340  34.812062  97.174278   0.000000  97.174278
+Night  475.075972  10.840028     11.577719  113.709627  58.000000  48.709627  70.231401 -21.521775
+band
+Day      1.403031e+07
+Night   -6.315134e+05
+Name: cm, dtype: float64
+           volume   variable     fixed         cm        total  actual_per_store_night  break_even
+city                                                                                              
+Bengaluru   10070  49.392679  515200.0  -1.769188  -17815.7228               44.955357   46.565605
+Gurugram     5239  47.684682  515200.0 -50.654696 -265379.9518               23.388393   48.233519
+Hyderabad    5061  49.654974  515200.0 -52.143089 -263896.1744               22.593750   46.319629
+Mumbai       8973  48.008294  515200.0  -9.408401  -84421.5806               40.058036   47.908389
+21098 20902 Power_divergenceResult(statistic=np.float64(0.9146666666666666), pvalue=np.float64(0.33887923920748797)) 0.4924894781041237
+          metric      free   control     delta       low      high       p
+           prior   3.40757   3.41412  -0.00655  -0.06483   0.05173 0.82568
+      conversion   0.21528   0.21175   0.00353  -0.00431   0.01137 0.37727
+       frequency   0.74671   0.65013   0.09658   0.06696   0.12619 0.00000
+             AOV 475.53594 474.54272   0.99322  -4.20656   6.19299 0.70812
+          margin  27.82105  40.29844 -12.47739 -14.15543 -10.79935 0.00000
+             day   3.45393   3.42130   0.03263  -0.02598   0.09124 0.27516
+          day_cm 336.54957 331.53722   5.01236  -1.06867  11.09338 0.10619
+          all_cm 364.37063 371.83566  -7.46503 -13.77204  -1.15802 0.02035
+               1   0.10840   0.07937   0.02903   0.02224   0.03582 0.00000
+               2   0.10034   0.07889   0.02145   0.01491   0.02799 0.00000
+               3   0.09536   0.08511   0.01025   0.00365   0.01685 0.00233
+               4   0.09044   0.07904   0.01140   0.00511   0.01769 0.00038
+               5   0.08830   0.08014   0.00817   0.00185   0.01448 0.01123
+               6   0.09167   0.08148   0.01019   0.00381   0.01657 0.00174
+               7   0.08797   0.08186   0.00611  -0.00031   0.01253 0.06195
+               8   0.08423   0.08425  -0.00002  -0.00632   0.00627 0.99396
+late_minus_early  -0.01827   0.00392  -0.02219  -0.02789  -0.01650 0.00000
+               prior       day
+conversion                    
+0.0         3.399128  3.437303
+1.0         3.453947  3.439117
+        city         policy       estimate            low           high
+0  Bengaluru        control   75430.203667   42433.049566  108427.357768
+1  Bengaluru  free_delivery -109313.689791 -134131.915996  -84495.463585
+2   Gurugram        control -226502.275297 -249830.081910 -203174.468684
+3   Gurugram  free_delivery -304977.006066 -323468.067996 -286485.944136
+4  Hyderabad        control -210871.098795 -234934.215354 -186807.982236
+5  Hyderabad  free_delivery -316978.159128 -334717.782980 -299238.535276
+6     Mumbai        control   -6085.745862  -36899.404936   24727.913212
+7     Mumbai  free_delivery -161126.185336 -184236.660237 -138015.710435
+repeat counts 7687 8968
+post orders 173726 raw exact 1133 night pre 0
+naive times would change band 17710
+city fixes delivered 95247
+refund sensitivity band
+Day      94.882926
+Night   -24.363325
+dtype: float64
+rider mismatch 0
+MAE by origin, equal weight {'last': np.float64(27.427083333333332), 'mean4': np.float64(31.963541666666668), 'mean_all': np.float64(40.60907738095238)}
+city  Bengaluru  Gurugram  Hyderabad  Mumbai
+week                                        
+1          1387       642        697    1220
+2          1302       687        649    1128
+3          1316       686        656    1133
+4          1221       657        608    1074
+5          1230       632        614    1062
+6          1217       654        629    1137
+7          1174       662        623    1108
+8          1223       619        585    1111 city
+Bengaluru    1223
+Gurugram      619
+Hyderabad     585
+Mumbai       1111
+Name: 8, dtype: int64 3538
